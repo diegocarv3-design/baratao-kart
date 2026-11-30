@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "ranking": {
+      "$pista": {
+        ".read": true,
+        "$id": {
+          ".write": "!data.exists() && newData.exists()",
+          "nome": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 20" },
+          "setor": { ".validate": "newData.isString() && newData.val().length <= 24" },
+          "piloto": { ".validate": "newData.isString() && newData.val().length <= 20" },
+          "tempo": { ".validate": "newData.isNumber() && newData.val() >= 60 && newData.val() <= 900" },
+          "criado": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}
